@@ -222,5 +222,13 @@ Built for Digital Heroes Training Task.
 GitHub: @ammunirala
 
 ## Repository
+# LeadFlow — Lead Management System
+
+![Java](https://img.shields.io/badge/Java-17-orange)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.x-green)
+![React](https://img.shields.io/badge/React-Vite-blue)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-blue)
+![JWT](https://img.shields.io/badge/Auth-JWT-red)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
 https://github.com/ammunirala/leadflow

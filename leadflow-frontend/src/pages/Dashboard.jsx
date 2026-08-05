@@ -172,165 +172,179 @@ function Dashboard() {
 
         {/* LEADS PANEL */}
         <section className="leads-panel">
-          <div className="panel-header">
-            <div>
-              <h2>Sales Leads</h2>
-              <p>
-                View and manage leads from one workspace.
-              </p>
-            </div>
+  <div className="panel-header">
+    <div>
+      <h2>Sales Leads</h2>
+      <p>View and manage leads from one workspace.</p>
+    </div>
 
-            <div className="dashboard-filter">
-              <label>Status Filter</label>
+    <div
+      style={{
+        display: "flex",
+        alignItems: "flex-end",
+        gap: "12px",
+      }}
+    >
+      <div className="dashboard-filter">
+        <label>Status Filter</label>
 
-              <select
-                value={status}
-                onChange={handleStatusFilter}
-              >
-                <option value="">All Statuses</option>
+        <select
+          value={status}
+          onChange={handleStatusFilter}
+        >
+          <option value="">All Statuses</option>
 
-                {statuses.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+          {statuses.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
+        </select>
+      </div>
 
-          {error && (
-            <div className="dashboard-error">
-              {error}
-            </div>
-          )}
+      <button
+        className="new-lead-btn"
+        onClick={() => navigate("/")}
+      >
+        + New Lead
+      </button>
+    </div>
+  </div>
 
-          {loading ? (
-            <div className="dashboard-empty">
-              Loading leads...
-            </div>
-          ) : leads.length === 0 ? (
-            <div className="dashboard-empty">
-              No leads found for this filter.
-            </div>
-          ) : (
-            <div className="dashboard-table-wrapper">
-              <table className="dashboard-table">
-                <thead>
-                  <tr>
-                    <th>Name</th>
-                    <th>Company</th>
-                    <th>Email</th>
-                    <th>Status</th>
-                    <th>Assigned To</th>
-                    <th>Created</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
+  {error && (
+    <div className="dashboard-error">
+      {error}
+    </div>
+  )}
 
-                <tbody>
-                  {leads.map((lead) => (
-                    <tr key={lead.id}>
-                      <td>
-                        <div className="lead-name-cell">
-                          <div className="lead-avatar">
-                            {lead.name
-                              ?.charAt(0)
-                              .toUpperCase()}
+  {loading ? (
+    <div className="dashboard-empty">
+      Loading leads...
+    </div>
+  ) : leads.length === 0 ? (
+    <div className="dashboard-empty">
+      No leads found for this filter.
+    </div>
+  ) : (
+    <div className="dashboard-table-wrapper">
+      <table className="dashboard-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Company</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Assigned To</th>
+            <th>Created</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+                  <tbody>
+                    {leads.map((lead) => (
+                      <tr key={lead.id}>
+                        <td>
+                          <div className="lead-name-cell">
+                            <div className="lead-avatar">
+                              {lead.name
+                                ?.charAt(0)
+                                .toUpperCase()}
+                            </div>
+
+                            <strong>{lead.name}</strong>
                           </div>
+                        </td>
 
-                          <strong>{lead.name}</strong>
-                        </div>
-                      </td>
+                        <td>
+                          {lead.company || "—"}
+                        </td>
 
-                      <td>
-                        {lead.company || "—"}
-                      </td>
+                        <td className="email-cell">
+                          {lead.email}
+                        </td>
 
-                      <td className="email-cell">
-                        {lead.email}
-                      </td>
+                        <td>
+                          <span
+                            className={getStatusClass(
+                              lead.status
+                            )}
+                          >
+                            {lead.status}
+                          </span>
+                        </td>
 
-                      <td>
-                        <span
-                          className={getStatusClass(
-                            lead.status
+                        <td>
+                          {lead.assignedToName ? (
+                            <span className="assigned-badge">
+                              {lead.assignedToName}
+                            </span>
+                          ) : (
+                            <span className="unassigned-badge">
+                              Unassigned
+                            </span>
                           )}
-                        >
-                          {lead.status}
-                        </span>
-                      </td>
+                        </td>
 
-                      <td>
-                        {lead.assignedToName ? (
-                          <span className="assigned-badge">
-                            {lead.assignedToName}
-                          </span>
-                        ) : (
-                          <span className="unassigned-badge">
-                            Unassigned
-                          </span>
-                        )}
-                      </td>
+                        <td>
+                          {new Date(
+                            lead.createdAt
+                          ).toLocaleDateString()}
+                        </td>
 
-                      <td>
-                        {new Date(
-                          lead.createdAt
-                        ).toLocaleDateString()}
-                      </td>
+                        <td>
+                          <button
+                            className="view-lead-btn"
+                            onClick={() =>
+                              navigate(
+                                `/leads/${lead.id}`
+                              )
+                            }
+                          >
+                            View
+                          </button>
 
-                      <td>
-                        <button
-                          className="view-lead-btn"
-                          onClick={() =>
-                            navigate(
-                              `/leads/${lead.id}`
-                            )
-                          }
-                        >
-                          View
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-
-          <div className="table-footer">
-            <span>
-              {totalElements} lead
-              {totalElements !== 1 ? "s" : ""} found
-            </span>
-
-            {totalPages > 0 && (
-              <div className="dashboard-pagination">
-                <button
-                  disabled={page === 0}
-                  onClick={() =>
-                    setPage((current) => current - 1)
-                  }
-                >
-                  Previous
-                </button>
-
-                <span className="current-page">
-                  {page + 1}
-                </span>
-
-                <button
-                  disabled={
-                    page + 1 >= totalPages
-                  }
-                  onClick={() =>
-                    setPage((current) => current + 1)
-                  }
-                >
-                  Next
-                </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             )}
-          </div>
+
+            <div className="table-footer">
+              <span>
+                {totalElements} lead
+                {totalElements !== 1 ? "s" : ""} found
+              </span>
+
+              {totalPages > 0 && (
+                <div className="dashboard-pagination">
+                  <button
+                    disabled={page === 0}
+                    onClick={() =>
+                      setPage((current) => current - 1)
+                    }
+                  >
+                    Previous
+                  </button>
+
+                  <span className="current-page">
+                    {page + 1}
+                  </span>
+
+                  <button
+                    disabled={
+                      page + 1 >= totalPages
+                    }
+                    onClick={() =>
+                      setPage((current) => current + 1)
+                    }
+                  >
+                    Next
+                  </button>
+                </div>
+              )}
+            </div>
         </section>
       </main>
 
